@@ -3,6 +3,7 @@ import { useState } from "react";
 
 export default function Home() {
   const [files, setFiles] = useState([]);
+  const [notizen, setNotizen] = useState("");
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -13,6 +14,7 @@ export default function Home() {
     setResult(null);
     const form = new FormData();
     files.forEach((f) => form.append("photos", f));
+    form.append("notizen", notizen);
     try {
       const res = await fetch("/api/analyze", { method: "POST", body: form });
       const data = await res.json();
@@ -29,6 +31,9 @@ export default function Home() {
       <h1>Vinted Helfer</h1>
       <p>Lade bis zu 4 kleine Fotos hoch.</p>
       <input type="file" accept="image/*" multiple onChange={(e) => setFiles(Array.from(e.target.files).slice(0, 4))} />
+      <br /><br />
+      <p>Zustand und Besonderheiten (zum Beispiel: einmal geöffnet, kleiner Kratzer):</p>
+      <textarea rows={3} style={{ width: "100%" }} value={notizen} onChange={(e) => setNotizen(e.target.value)} />
       <br /><br />
       <button onClick={go} disabled={loading || files.length === 0}>
         {loading ? "Analysiere..." : "Anzeige erstellen"}
