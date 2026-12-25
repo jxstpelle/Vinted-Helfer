@@ -26,29 +26,55 @@ export default function Home() {
     setLoading(false);
   }
 
+  function copy(text) {
+    navigator.clipboard.writeText(text || "");
+  }
+
   return (
     <main>
-      <h1>Vinted Helfer</h1>
-      <p>Lade bis zu 4 kleine Fotos hoch.</p>
-      <input type="file" accept="image/*" multiple onChange={(e) => setFiles(Array.from(e.target.files).slice(0, 4))} />
-      <br /><br />
-      <p>Zustand und Besonderheiten (zum Beispiel: einmal geöffnet, kleiner Kratzer):</p>
-      <textarea rows={3} style={{ width: "100%" }} value={notizen} onChange={(e) => setNotizen(e.target.value)} />
-      <br /><br />
-      <button onClick={go} disabled={loading || files.length === 0}>
+      <h1 style={{ fontSize: 32, marginBottom: 4 }}>
+        Vinted <span className="accent">Helfer</span>
+      </h1>
+      <p style={{ color: "#aaa", marginTop: 0 }}>Fotos hochladen, Anzeige bekommen.</p>
+
+      <div className="card">
+        <h3 style={{ marginTop: 0 }}>1. Fotos</h3>
+        <input type="file" accept="image/*" multiple onChange={(e) => setFiles(Array.from(e.target.files).slice(0, 4))} />
+        <p style={{ color: "#aaa", marginBottom: 0 }}>{files.length} Foto(s) gewählt, bis zu 4.</p>
+      </div>
+
+      <div className="card">
+        <h3 style={{ marginTop: 0 }}>2. Zustand und Besonderheiten</h3>
+        <textarea className="field" rows={3} placeholder="Zum Beispiel: einmal geöffnet, kleiner Kratzer" value={notizen} onChange={(e) => setNotizen(e.target.value)} />
+      </div>
+
+      <button className="btn" onClick={go} disabled={loading || files.length === 0}>
         {loading ? "Analysiere..." : "Anzeige erstellen"}
       </button>
-      {error && <p style={{ color: "red" }}>{error}</p>}
+
+      {error && <p style={{ color: "#ff6b6b" }}>{error}</p>}
+
       {result && (
-        <div>
-          <h2>Titel</h2>
-          <p>{result.titel}</p>
-          <h2>Beschreibung</h2>
-          <p style={{ whiteSpace: "pre-wrap" }}>{result.beschreibung}</p>
-          <h2>Hashtags</h2>
-          <p>{result.hashtags}</p>
-          <h2>Beste Bildreihenfolge</h2>
-          <p>{result.reihenfolge}</p>
+        <div style={{ marginTop: 24 }}>
+          <div className="card">
+            <h3 className="accent" style={{ marginTop: 0 }}>Titel</h3>
+            <p>{result.titel}</p>
+            <button className="btn" onClick={() => copy(result.titel)}>Kopieren</button>
+          </div>
+          <div className="card">
+            <h3 className="accent" style={{ marginTop: 0 }}>Beschreibung</h3>
+            <p style={{ whiteSpace: "pre-wrap" }}>{result.beschreibung}</p>
+            <button className="btn" onClick={() => copy(result.beschreibung)}>Kopieren</button>
+          </div>
+          <div className="card">
+            <h3 className="accent" style={{ marginTop: 0 }}>Hashtags</h3>
+            <p>{result.hashtags}</p>
+            <button className="btn" onClick={() => copy(result.hashtags)}>Kopieren</button>
+          </div>
+          <div className="card">
+            <h3 className="accent" style={{ marginTop: 0 }}>Beste Bildreihenfolge</h3>
+            <p>{result.reihenfolge}</p>
+          </div>
         </div>
       )}
     </main>
